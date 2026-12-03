@@ -32,6 +32,7 @@ class _LDJSONExtractor(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.blocks: list[str] = []
         self._buffer: list[str] | None = None
+        self.unclosed = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.lower() != "script":
@@ -55,7 +56,10 @@ class _LDJSONExtractor(HTMLParser):
 
     def close(self) -> None:
         super().close()
-        self._flush()
+        # Whether HTMLParser hands over the text of an unclosed script depends on
+        # the Python version, so report the missing tag instead of that text.
+        self.unclosed = self._buffer is not None
+        self._buffer = None
 
     def _flush(self) -> None:
         if self._buffer is not None:
@@ -63,22 +67,29 @@ class _LDJSONExtractor(HTMLParser):
             self._buffer = None
 
 
-def ldjson_blocks(html: str) -> list[str]:
-    """Return the text of every JSON-LD block in `html`, in document order."""
+def _parse(html: str) -> _LDJSONExtractor:
     parser = _LDJSONExtractor()
     parser.feed(html)
     parser.close()
-    return parser.blocks
+    return parser
+
+
+def ldjson_blocks(html: str) -> list[str]:
+    """Return the text of every closed JSON-LD block in `html`, in document order."""
+    return _parse(html).blocks
 
 
 def check_html(html: str) -> list[str]:
-    """Return one error message per ld+json block that fails to parse."""
+    """Return one error message per ld+json block that is unclosed or fails to parse."""
+    parsed = _parse(html)
     errors = []
-    for i, block in enumerate(ldjson_blocks(html)):
+    for i, block in enumerate(parsed.blocks):
         try:
             json.loads(block, parse_constant=_reject_constant)
         except ValueError as e:  # JSONDecodeError is a ValueError subclass
             errors.append(f"block {i}: {e}")
+    if parsed.unclosed:
+        errors.append(f"block {len(parsed.blocks)}: missing </script>")
     return errors
 
 

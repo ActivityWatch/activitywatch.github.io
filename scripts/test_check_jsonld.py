@@ -73,9 +73,13 @@ class CheckHtmlTests(unittest.TestCase):
             check_jsonld.check_html(page('{"name": "A &amp; B"}')), []
         )
 
-    def test_unclosed_final_script_is_still_checked(self):
-        html = '<script type="application/ld+json">{"a": "x\ny"}'
-        self.assertEqual(len(check_jsonld.check_html(html)), 1)
+    def test_unclosed_final_script_is_reported(self):
+        for body in ('{"ok": true}', '{"a": "x\ny"}', ""):
+            with self.subTest(body=body):
+                html = page("{}") + f'<script type="application/ld+json">{body}'
+                self.assertEqual(
+                    check_jsonld.check_html(html), ["block 1: missing </script>"]
+                )
 
 
 if __name__ == "__main__":
