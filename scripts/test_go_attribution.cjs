@@ -54,7 +54,10 @@ function checkoutLinks(firstHop) {
   return links.map(link => new URL(link.href, url.origin));
 }
 
-for (const tag of ['forum-release-v014', 'reddit-release-v014', 'linkedin-release-v014', 'webext']) {
+for (const tag of [
+  'forum-release-v014', 'reddit-release-v014', 'linkedin-release-v014', 'webext',
+  'download-exp001-a', 'download-exp001-b',
+]) {
   test(`${tag}: redirect -> real subscribe links -> all five Stripe plans`, () => {
     const first = go('?src=' + tag);
     assert.deepEqual(first.events, [{ event: 'nudge_click', src: tag, dest: 'subscribe' }]);
@@ -77,6 +80,17 @@ test('unknown source and origin remain outside the allowlist', () => {
   const second = go('?src=web-subscribe&to=stripe-personal-monthly&from=unregistered-release-v014');
   assert.equal(new URL(second.navigations[0]).searchParams.get('client_reference_id'), 'web-subscribe');
 });
+
+for (const tag of ['download-exp001-c', 'download-exp002-a', 'site-download.b']) {
+  test(`${tag}: unregistered experiment tags stay outside the allowlist`, () => {
+    const first = go('?src=' + encodeURIComponent(tag));
+    assert.equal(first.events[0].src, 'other');
+    for (const link of checkoutLinks(first.navigations[0])) {
+      const stripe = new URL(go(link.search).navigations[0]);
+      assert.equal(stripe.searchParams.get('client_reference_id'), 'web-subscribe');
+    }
+  });
+}
 
 test('raw URL destination is rejected even with a registered channel', () => {
   const result = go('?src=forum-release-v014&to=' + encodeURIComponent('https://evil.example/checkout'));
