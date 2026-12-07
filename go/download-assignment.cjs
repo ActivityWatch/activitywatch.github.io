@@ -11,7 +11,7 @@ function createAssignment({ enabled = false } = {}) {
     assign(context = {}) {
       if (initialized) return assignment;
       initialized = true;
-      if (enabled !== true || context.eligible !== true ||
+      if (enabled !== true || !context || context.eligible !== true ||
           context.analyticsReady !== true || typeof context.randomWord !== 'function') {
         return null;
       }

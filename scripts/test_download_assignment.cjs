@@ -52,7 +52,7 @@ test('a new document object does not preserve the old document arm or click', ()
 
 test('missing eligibility, analytics or randomness never assigns or redraws later', () => {
   for (const context of [
-    undefined, {}, { eligible: true },
+    undefined, null, {}, { eligible: true },
     { ...eligible(), eligible: false },
     { ...eligible(), analyticsReady: false },
     { ...eligible(), randomWord: undefined },
