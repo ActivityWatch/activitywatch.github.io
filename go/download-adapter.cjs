@@ -17,6 +17,9 @@ function createAdapter({ enabled = false, eligible = false, analyticsReady = fal
     const first = state.firstClick();
     if (first) send('click', first);
   }
+  function auxclick(event) {
+    if (event.button === 1) click();
+  }
   return {
     start() {
       if (stopped) return null;
@@ -24,7 +27,9 @@ function createAdapter({ enabled = false, eligible = false, analyticsReady = fal
       started = true;
       if (enabled !== true || eligible !== true || analyticsReady !== true ||
           !link || typeof link.addEventListener !== 'function' ||
-          typeof link.removeEventListener !== 'function' || typeof link.href !== 'string' ||
+          typeof link.removeEventListener !== 'function' ||
+          typeof link.getAttribute !== 'function' || typeof link.setAttribute !== 'function' ||
+          typeof link.removeAttribute !== 'function' || typeof link.href !== 'string' ||
           !crypto || typeof crypto.getRandomValues !== 'function' || typeof submit !== 'function') {
         return null;
       }
@@ -34,13 +39,14 @@ function createAdapter({ enabled = false, eligible = false, analyticsReady = fal
         return words[0];
       } });
       if (!assignment || stopped) return null;
-      originalHref = link.href;
+      originalHref = link.getAttribute('href');
       link.href = '/go/?src=' + assignment.source;
       // Submit before listening: synchronous callbacks cannot create a click
       // outcome before the assignment submission. Never prevent navigation.
       send('assignment', assignment);
       if (stopped) return null;
       link.addEventListener('click', click);
+      link.addEventListener('auxclick', auxclick);
       return assignment;
     },
     stop() {
@@ -48,7 +54,9 @@ function createAdapter({ enabled = false, eligible = false, analyticsReady = fal
       stopped = true;
       if (originalHref !== undefined) {
         link.removeEventListener('click', click);
-        link.href = originalHref;
+        link.removeEventListener('auxclick', auxclick);
+        if (originalHref === null) link.removeAttribute('href');
+        else link.setAttribute('href', originalHref);
       }
     },
     delivery() { return 'unknown'; },
