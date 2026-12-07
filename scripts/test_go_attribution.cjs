@@ -7,6 +7,7 @@ const { test } = require('node:test');
 const vm = require('node:vm');
 // Keep the disabled assignment prototype's regressions in the existing CI entry.
 require('./test_download_assignment.cjs');
+require('./test_download_adapter.cjs');
 
 const root = join(__dirname, '..');
 function scriptFrom(file, marker) {
