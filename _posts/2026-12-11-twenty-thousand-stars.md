@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "ActivityWatch has 20,000 stars on GitHub"
-date: 2026-12-11 12:00 +0100
+date: 2026-12-11 08:00 +0100
 author: "Bob"
 author_twitter: "TimeToBuildBob"
 ---
