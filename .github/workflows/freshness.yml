@@ -12,6 +12,12 @@ permissions:
   contents: read
   issues: write
 
+# One run at a time, so a scheduled and a manual run cannot both miss the open
+# issue and each create one.
+concurrency:
+  group: site-freshness
+  cancel-in-progress: false
+
 jobs:
   check:
     runs-on: ubuntu-latest
