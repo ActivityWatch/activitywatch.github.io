@@ -76,7 +76,11 @@ def problems(now: datetime, last_deploy: datetime, served: str | None,
     return out
 
 
-def main() -> int:
+EXIT_STALE = 1
+EXIT_UNCHECKABLE = 2
+
+
+def check() -> int:
     import requests
 
     headers = {"Accept": "application/vnd.github+json"}
@@ -102,7 +106,19 @@ def main() -> int:
     found = problems(datetime.now(tz=timezone.utc), last_deploy, served, releases)
     for p in found:
         print(f"STALE: {p}")
-    return 1 if found else 0
+    return EXIT_STALE if found else 0
+
+
+def main() -> int:
+    """0 fresh, 1 stale, 2 could not check (API error, timeout, changed shape).
+
+    Kept apart so a GitHub API hiccup never files a "site is stale" alarm.
+    """
+    try:
+        return check()
+    except Exception as e:  # noqa: BLE001 - any failure to read state is "could not check"
+        print(f"ERROR: could not check freshness: {e!r}")
+        return EXIT_UNCHECKABLE
 
 
 if __name__ == "__main__":

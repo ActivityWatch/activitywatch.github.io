@@ -30,17 +30,31 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -o pipefail
+          # GitHub runs bash with -e; without this the pipe's failure would
+          # exit before the code is recorded.
+          set +e
           python3 scripts/check-live-freshness.py 2>&1 | tee freshness.txt
-      - name: Open or update the stale-site issue
-        if: failure() && steps.check.outcome == 'failure'
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
+      # Runs on any failure, including pip/offline-test failures before the
+      # check, so a broken alarm is never silent. Exit 1 from the check means
+      # the site is stale; anything else means we could not tell.
+      - name: Open or update the issue
+        if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECK_CODE: ${{ steps.check.outputs.code }}
         run: |
-          title="Site is stale: activitywatch.net is not being deployed"
-          body="$(cat freshness.txt)
+          if [ "$CHECK_CODE" = "1" ]; then
+            title="Site is stale: activitywatch.net is not being deployed"
+          else
+            title="Site freshness check could not run"
+          fi
+          details="$(cat freshness.txt 2>/dev/null || echo "(no check output; an earlier step failed)")"
+          body="$details
 
           Run: $RUN_URL"
           n=$(gh issue list -R "$REPO" --state open --search "\"$title\" in:title" --json number -q '.[0].number')

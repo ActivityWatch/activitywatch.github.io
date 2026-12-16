@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Offline tests for check-live-freshness.py, including the 2026-10/11 outage."""
 
+import base64
 import importlib.util
+import sys
+import types
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -66,6 +69,50 @@ class TestFreshness(unittest.TestCase):
     def test_missing_heading(self):
         p = cf.problems(t("2026-10-27T12:00"), t("2026-10-27T11:00"), None, RELEASES[:2])
         self.assertIn("stable version heading", p[0])
+
+
+class TestExitCodes(unittest.TestCase):
+    """main() separates 'stale' (1) from 'could not check' (2); the workflow files a different issue for each."""
+
+    def run_main(self, get):
+        fake = types.ModuleType("requests")
+        fake.get = get
+        saved = sys.modules.get("requests")
+        sys.modules["requests"] = fake
+        try:
+            return cf.main()
+        finally:
+            if saved is None:
+                del sys.modules["requests"]
+            else:
+                sys.modules["requests"] = saved
+
+    @staticmethod
+    def response(payload, status=200):
+        def raise_for_status():
+            if status >= 400:
+                raise RuntimeError(f"HTTP {status}")
+        return types.SimpleNamespace(json=lambda: payload, raise_for_status=raise_for_status)
+
+    def test_api_error_is_uncheckable_not_stale(self):
+        self.assertEqual(self.run_main(lambda url, **kw: self.response({}, status=502)), 2)
+
+    def test_timeout_is_uncheckable(self):
+        def get(url, **kw):
+            raise TimeoutError("timed out")
+        self.assertEqual(self.run_main(get), 2)
+
+    def test_changed_response_shape_is_uncheckable(self):
+        self.assertEqual(self.run_main(lambda url, **kw: self.response({"unexpected": 1})), 2)
+
+    def test_stale_site_is_exit_1(self):
+        def get(url, **kw):
+            if "/branches/" in url:
+                return self.response({"commit": {"commit": {"committer": {"date": "2020-01-01T00:00:00Z"}}}})
+            if "/contents/" in url:
+                return self.response({"content": base64.b64encode(HTML.encode()).decode()})
+            return self.response(RELEASES)
+        self.assertEqual(self.run_main(get), 1)
 
 
 if __name__ == "__main__":
