@@ -40,6 +40,9 @@ assert _spec.loader is not None
 _spec.loader.exec_module(ud)
 
 
+NO_HEADING = "could not find the stable version heading on gh-pages /downloads/"
+
+
 def parse_time(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
@@ -67,7 +70,7 @@ def problems(now: datetime, last_deploy: datetime, served: str | None,
     if latest is None:
         out.append("no stable release found in the GitHub API response")
     elif served is None:
-        out.append("could not find the stable version heading on gh-pages /downloads/")
+        out.append(NO_HEADING)
     elif served != latest["tag_name"]:
         published = parse_time(latest["published_at"] or latest["created_at"])
         if now - published > RELEASE_GRACE:
@@ -106,7 +109,11 @@ def check() -> int:
     found = problems(datetime.now(tz=timezone.utc), last_deploy, served, releases)
     for p in found:
         print(f"STALE: {p}")
-    return EXIT_STALE if found else 0
+    stale = [p for p in found if p != NO_HEADING]
+    if stale:
+        return EXIT_STALE
+    # An unparsable heading says nothing about whether the site is stale.
+    return EXIT_UNCHECKABLE if found else 0
 
 
 def main() -> int:

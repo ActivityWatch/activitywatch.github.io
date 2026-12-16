@@ -105,6 +105,17 @@ class TestExitCodes(unittest.TestCase):
     def test_changed_response_shape_is_uncheckable(self):
         self.assertEqual(self.run_main(lambda url, **kw: self.response({"unexpected": 1})), 2)
 
+    def test_unparsable_heading_is_uncheckable_not_stale(self):
+        html = '<h3><span>ActivityWatch v0.14.2</span></h3>'  # fresh page, markup our regex doesn't know
+
+        def get(url, **kw):
+            if "/branches/" in url:
+                return self.response({"commit": {"commit": {"committer": {"date": "2099-01-01T00:00:00Z"}}}})
+            if "/contents/" in url:
+                return self.response({"content": base64.b64encode(html.encode()).decode()})
+            return self.response(RELEASES)
+        self.assertEqual(self.run_main(get), 2)
+
     def test_stale_site_is_exit_1(self):
         def get(url, **kw):
             if "/branches/" in url:
