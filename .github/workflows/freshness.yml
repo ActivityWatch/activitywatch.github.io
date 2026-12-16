@@ -31,7 +31,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -o pipefail
-          python3 scripts/check-live-freshness.py | tee freshness.txt
+          python3 scripts/check-live-freshness.py 2>&1 | tee freshness.txt
       - name: Open or update the stale-site issue
         if: failure() && steps.check.outcome == 'failure'
         env:
