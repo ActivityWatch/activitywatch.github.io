@@ -1,0 +1,48 @@
+name: Site freshness
+
+# A separate workflow, so it still runs (and fails visibly) when the Build
+# workflow itself is broken. On failure it opens or updates one issue, because
+# 17 days of failed-run emails went unnoticed in Oct/Nov 2026.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests pyyaml
+      - name: Test the check offline
+        run: python3 scripts/test_check_live_freshness.py
+      - name: Check the deployed site
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          python3 scripts/check-live-freshness.py | tee freshness.txt
+      - name: Open or update the stale-site issue
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Site is stale: activitywatch.net is not being deployed"
+          body="$(cat freshness.txt)
+
+          Run: $RUN_URL"
+          n=$(gh issue list -R "$REPO" --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$REPO" --body "$body"
+          else gh issue create -R "$REPO" --title "$title" --body "$body"; fi
