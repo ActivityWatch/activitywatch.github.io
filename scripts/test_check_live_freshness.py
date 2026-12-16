@@ -116,6 +116,15 @@ class TestExitCodes(unittest.TestCase):
             return self.response(RELEASES)
         self.assertEqual(self.run_main(get), 2)
 
+    def test_empty_release_list_is_uncheckable_not_stale(self):
+        def get(url, **kw):
+            if "/branches/" in url:
+                return self.response({"commit": {"commit": {"committer": {"date": "2099-01-01T00:00:00Z"}}}})
+            if "/contents/" in url:
+                return self.response({"content": base64.b64encode(HTML.encode()).decode()})
+            return self.response([])
+        self.assertEqual(self.run_main(get), 2)
+
     def test_stale_site_is_exit_1(self):
         def get(url, **kw):
             if "/branches/" in url:

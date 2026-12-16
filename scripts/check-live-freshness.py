@@ -40,6 +40,7 @@ assert _spec.loader is not None
 _spec.loader.exec_module(ud)
 
 
+NO_RELEASE = "no stable release found in the GitHub API response"
 NO_HEADING = "could not find the stable version heading on gh-pages /downloads/"
 
 
@@ -68,7 +69,7 @@ def problems(now: datetime, last_deploy: datetime, served: str | None,
                    f"({last_deploy:%Y-%m-%d %H:%M} UTC); the daily build is not deploying")
     latest = latest_stable(releases)
     if latest is None:
-        out.append("no stable release found in the GitHub API response")
+        out.append(NO_RELEASE)
     elif served is None:
         out.append(NO_HEADING)
     elif served != latest["tag_name"]:
@@ -109,10 +110,10 @@ def check() -> int:
     found = problems(datetime.now(tz=timezone.utc), last_deploy, served, releases)
     for p in found:
         print(f"STALE: {p}")
-    stale = [p for p in found if p != NO_HEADING]
+    stale = [p for p in found if p not in (NO_HEADING, NO_RELEASE)]
     if stale:
         return EXIT_STALE
-    # An unparsable heading says nothing about whether the site is stale.
+    # A missing heading or release list says nothing about whether the site is stale.
     return EXIT_UNCHECKABLE if found else 0
 
 
