@@ -39,7 +39,8 @@ jobs:
           exit "$code"
       # Runs on any failure, including pip/offline-test failures before the
       # check, so a broken alarm is never silent. Exit 1 from the check means
-      # the site is stale; anything else means we could not tell.
+      # the site is stale (either not deployed or serving an old release; the body
+      # names which); anything else means we could not tell.
       - name: Open or update the issue
         if: failure()
         env:
@@ -49,7 +50,7 @@ jobs:
           CHECK_CODE: ${{ steps.check.outputs.code }}
         run: |
           if [ "$CHECK_CODE" = "1" ]; then
-            title="Site is stale: activitywatch.net is not being deployed"
+            title="Site is stale: activitywatch.net is out of date"
           else
             title="Site freshness check could not run"
           fi
