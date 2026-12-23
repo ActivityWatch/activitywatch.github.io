@@ -427,7 +427,7 @@
       "name": "How does ActivityWatch compare to RescueTime?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ActivityWatch is a privacy-first, open-source alternative to RescueTime. While RescueTime sends your data to their cloud servers, ActivityWatch keeps everything local on your device. ActivityWatch also supports more platforms (including Linux, which RescueTime dropped support for) and offers browser extensions for both Chrome and Firefox."
+        "text": "ActivityWatch is a privacy-first, open-source alternative to RescueTime. While RescueTime sends your data to their cloud servers, ActivityWatch keeps it on your device unless you set up sync yourself. ActivityWatch also supports more platforms (including Linux, which RescueTime dropped support for) and offers browser extensions for both Chrome and Firefox."
       }
     },
     {
@@ -435,7 +435,15 @@
       "name": "Does ActivityWatch track my data privately?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. ActivityWatch follows a local-first approach. All your time tracking data is stored on your own device and is never sent to any server. You have full control over your data and can export, delete, or back it up at any time."
+        "text": "Yes. ActivityWatch follows a local-first approach. All your time tracking data is stored on your own device. We have no server that it could be sent to, and it only leaves the device if you set up sync yourself. You have full control over your data and can export, delete, or back it up at any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can ActivityWatch sync between my devices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since v0.14, your computers can show each other's activity, and your Android phone's too. (The phone can't show theirs yet.) Sync is off by default. You share a folder between your devices, and ActivityWatch exchanges its data through it. With a tool like Syncthing, the data goes directly from device to device; with one like Dropbox, a copy also lies on their servers. The sync guide shows how to set it up."
       }
     },
     {
@@ -484,7 +492,7 @@
     It is the best <b>free and open-source time tracking software</b> for <b>Windows</b>, <b>macOS</b>, <b>Linux</b>, and <b>Android</b>.
   </p>
   <p>It is <b>privacy-first</b> and <b>cross-platform</b>, and a great alternative to services like RescueTime, ManicTime, and WakaTime.
-    Unlike closed-source time trackers, your data stays on your device — never uploaded to the cloud.
+    Unlike closed-source time trackers, your data stays on your device unless you set up sync yourself.
   </p>
   <p>Use it as an <b>activity tracker</b> or <b>productivity tracker</b> to monitor time spent on different projects,
     manage screen time habits, track work hours, or just understand how you spend your day.
@@ -585,11 +593,9 @@ function adaptDownloadButton() {
         <li><b>Categories:</b> Get a better overview of your usage by breaking it down into categories.</li>
         <li><b>Browser extensions:</b> Track the active tab using the extensions for <a href="https://chromewebstore.google.com/detail/activitywatch-web-watcher/nglaklhklhcoonedhgnpgddginnjdadi">Chrome</a> and <a href="https://addons.mozilla.org/en-US/firefox/addon/aw-watcher-web/">Firefox</a>.</li>
         <li><b>Editor plugins:</b> Track how you spend time writing code with <a href="https://docs.activitywatch.net/en/latest/watchers.html#editor-watchers">editor watchers</a>.</li>
-        <li><b>Privacy:</b> Data is stored locally and doesn't leave your device, we put <a href="https://www.inkandswitch.com/local-first.html">local and privacy first</a>.</li>
+        <li><b>Privacy:</b> Data is stored locally and doesn't leave your device unless you set up sync, we put <a href="https://www.inkandswitch.com/local-first.html">local and privacy first</a>.</li>
         <li><b>Cross-platform:</b> Runs on <a href="/downloads/#windows">Windows</a>, <a href="/downloads/#macos">macOS</a>, <a href="/downloads/#linux">Linux</a>, and <a href="https://play.google.com/store/apps/details?id=net.activitywatch.android">Android</a>.</li>
-        <li>
-          <s><b>Synchronization:</b> Sync your activity between your devices.</s> (We're <a href="https://github.com/ActivityWatch/aw-server-rust/tree/master/aw-sync">working on it</a>)
-        </li>
+        <li><b>Sync:</b> See your computers and your Android phone together. They exchange data through a folder that you share between them, for example with Syncthing, not through a server of ours. It takes <a href="https://docs.activitywatch.net/en/latest/syncing.html">some setup</a>.</li>
       </ul>
       <h2 class="mt-4">Why Use ActivityWatch? Time, Activity &amp; Productivity Tracking</h2>
       <p>You can use ActivityWatch to:</p>
@@ -603,10 +609,6 @@ function adaptDownloadButton() {
         <li>Gain "self-knowledge through numbers" (<a href="https://en.wikipedia.org/wiki/Quantified_self">Quantified Self</a>)</li>
         <li>Keep a log of your digital life (<a href="https://en.wikipedia.org/wiki/Lifelog">lifelogging</a>).</li>
         <li>Research attention, productivity, and behavior (researchers: contact us!)</li>
-        <li>Track who creates the things you use, so you can incentivize them to continue</li>
-        <ul>
-          <li>The goal of the <a href="#thankful">Thankful</a> app</li>
-        </ul>
       </ul>
       <p>
         Our users are diverse and we keep being surprised by what people use ActivityWatch for.
@@ -653,9 +655,11 @@ function adaptDownloadButton() {
       <h3>Is ActivityWatch really free?</h3>
       <p>Yes. ActivityWatch is completely free and open-source software, licensed under the MPL-2.0 license. There are no feature gates, no usage limits, and no ads. It is developed and maintained by volunteers, with optional community support through <a href="/subscribe/">AW Pro patronage</a>.</p>
       <h3>How does ActivityWatch compare to RescueTime?</h3>
-      <p>ActivityWatch is a privacy-first, open-source alternative to RescueTime. While RescueTime sends your data to their cloud servers, ActivityWatch keeps everything local on your device. ActivityWatch also supports more platforms (including Linux, which RescueTime dropped support for) and offers browser extensions for both Chrome and Firefox.</p>
+      <p>ActivityWatch is a privacy-first, open-source alternative to RescueTime. While RescueTime sends your data to their cloud servers, ActivityWatch keeps it on your device unless you set up sync yourself. ActivityWatch also supports more platforms (including Linux, which RescueTime dropped support for) and offers browser extensions for both Chrome and Firefox.</p>
       <h3>Does ActivityWatch track my data privately?</h3>
-      <p>Yes. ActivityWatch follows a <a href="https://www.inkandswitch.com/local-first.html">local-first</a> approach. All your time tracking data is stored on your own device and is never sent to any server. You have full control over your data and can export, delete, or back it up at any time.</p>
+      <p>Yes. ActivityWatch follows a <a href="https://www.inkandswitch.com/local-first.html">local-first</a> approach. All your time tracking data is stored on your own device. We have no server that it could be sent to, and it only leaves the device if you set up sync yourself. You have full control over your data and can export, delete, or back it up at any time.</p>
+      <h3>Can ActivityWatch sync between my devices?</h3>
+      <p>Yes. Since v0.14, your computers can show each other's activity, and your Android phone's too. (The phone can't show theirs yet.) Sync is off by default. You share a folder between your devices, and ActivityWatch exchanges its data through it. With a tool like Syncthing, the data goes directly from device to device; with one like Dropbox, a copy also lies on their servers. The <a href="https://docs.activitywatch.net/en/latest/syncing.html">sync guide</a> shows how to set it up.</p>
       <h3>What platforms does ActivityWatch support?</h3>
       <p>ActivityWatch runs on <b>Windows</b>, <b>macOS</b>, <b>Linux</b>, and <b>Android</b>. Browser extensions are available for Chrome and Firefox to track your web activity. macOS version and architecture support varies by release, so check the <a href="/downloads/">downloads page</a> if you need a specific macOS build.</p>
       <p class="mt-3">For more answers, see the <a href="https://docs.activitywatch.net/en/latest/faq.html">full FAQ in the documentation</a>.</p>
