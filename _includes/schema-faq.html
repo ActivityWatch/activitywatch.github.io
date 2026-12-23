@@ -25,7 +25,7 @@
       "name": "How does ActivityWatch compare to RescueTime?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ActivityWatch is a privacy-first, open-source alternative to RescueTime. While RescueTime sends your data to their cloud servers, ActivityWatch keeps everything local on your device. ActivityWatch also supports more platforms (including Linux, which RescueTime dropped support for) and offers browser extensions for both Chrome and Firefox."
+        "text": "ActivityWatch is a privacy-first, open-source alternative to RescueTime. While RescueTime sends your data to their cloud servers, ActivityWatch keeps it on your device unless you set up sync yourself. ActivityWatch also supports more platforms (including Linux, which RescueTime dropped support for) and offers browser extensions for both Chrome and Firefox."
       }
     },
     {
@@ -33,7 +33,15 @@
       "name": "Does ActivityWatch track my data privately?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. ActivityWatch follows a local-first approach. All your time tracking data is stored on your own device and is never sent to any server. You have full control over your data and can export, delete, or back it up at any time."
+        "text": "Yes. ActivityWatch follows a local-first approach. All your time tracking data is stored on your own device. We have no server that it could be sent to, and it only leaves the device if you set up sync yourself. You have full control over your data and can export, delete, or back it up at any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can ActivityWatch sync between my devices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since v0.14, your computers can show each other's activity, and your Android phone's too. (The phone can't show theirs yet.) Sync is off by default. You share a folder between your devices, and ActivityWatch exchanges its data through it. With a tool like Syncthing, the data goes directly from device to device; with one like Dropbox, a copy also lies on their servers. The sync guide shows how to set it up."
       }
     },
     {

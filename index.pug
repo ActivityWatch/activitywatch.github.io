@@ -10,7 +10,7 @@ article.wrapper.mt-4
     | It is the best #[b free and open-source time tracking software] for #[b Windows], #[b macOS], #[b Linux], and #[b Android].
   p
     | It is #[b privacy-first] and #[b cross-platform], and a great alternative to services like RescueTime, ManicTime, and WakaTime.
-    | Unlike closed-source time trackers, your data stays on your device — never uploaded to the cloud.
+    | Unlike closed-source time trackers, your data stays on your device unless you set up sync yourself.
   p
     | Use it as an #[b activity tracker] or #[b productivity tracker] to monitor time spent on different projects,
     | manage screen time habits, track work hours, or just understand how you spend your day.
@@ -43,9 +43,9 @@ div.container
         li #[b Categories:] Get a better overview of your usage by breaking it down into categories.
         li #[b Browser extensions:] Track the active tab using the extensions for #[a(href="https://chromewebstore.google.com/detail/activitywatch-web-watcher/nglaklhklhcoonedhgnpgddginnjdadi") Chrome] and #[a(href="https://addons.mozilla.org/en-US/firefox/addon/aw-watcher-web/") Firefox].
         li #[b Editor plugins:] Track how you spend time writing code with #[a(href="https://docs.activitywatch.net/en/latest/watchers.html#editor-watchers") editor watchers].
-        li #[b Privacy:] Data is stored locally and doesn't leave your device, we put #[a(href="https://www.inkandswitch.com/local-first.html") local and privacy first].
+        li #[b Privacy:] Data is stored locally and doesn't leave your device unless you set up sync, we put #[a(href="https://www.inkandswitch.com/local-first.html") local and privacy first].
         li #[b Cross-platform:] Runs on #[a(href="/downloads/#windows") Windows], #[a(href="/downloads/#macos") macOS], #[a(href="/downloads/#linux") Linux], and #[a(href="https://play.google.com/store/apps/details?id=net.activitywatch.android") Android].
-        li #[s #[b Synchronization:] Sync your activity between your devices.] (We're #[a(href="https://github.com/ActivityWatch/aw-server-rust/tree/master/aw-sync") working on it])
+        li #[b Sync:] See your computers and your Android phone together. They exchange data through a folder that you share between them, for example with Syncthing, not through a server of ours. It takes #[a(href="https://docs.activitywatch.net/en/latest/syncing.html") some setup].
 
       h2.mt-4 Why Use ActivityWatch? Time, Activity &amp; Productivity Tracking
       p You can use ActivityWatch to:
@@ -60,9 +60,6 @@ div.container
         li Gain "self-knowledge through numbers" (#[a(href="https://en.wikipedia.org/wiki/Quantified_self") Quantified Self])
         li Keep a log of your digital life (#[a(href="https://en.wikipedia.org/wiki/Lifelog") lifelogging]).
         li Research attention, productivity, and behavior (researchers: contact us!)
-        li Track who creates the things you use, so you can incentivize them to continue
-        ul
-          li The goal of the #[a(href='#thankful') Thankful] app
 
       p
         | Our users are diverse and we keep being surprised by what people use ActivityWatch for.
@@ -133,11 +130,15 @@ div.container
 
       h3 How does ActivityWatch compare to RescueTime?
       p
-        | ActivityWatch is a privacy-first, open-source alternative to RescueTime. While RescueTime sends your data to their cloud servers, ActivityWatch keeps everything local on your device. ActivityWatch also supports more platforms (including Linux, which RescueTime dropped support for) and offers browser extensions for both Chrome and Firefox.
+        | ActivityWatch is a privacy-first, open-source alternative to RescueTime. While RescueTime sends your data to their cloud servers, ActivityWatch keeps it on your device unless you set up sync yourself. ActivityWatch also supports more platforms (including Linux, which RescueTime dropped support for) and offers browser extensions for both Chrome and Firefox.
 
       h3 Does ActivityWatch track my data privately?
       p
-        | Yes. ActivityWatch follows a #[a(href="https://www.inkandswitch.com/local-first.html") local-first] approach. All your time tracking data is stored on your own device and is never sent to any server. You have full control over your data and can export, delete, or back it up at any time.
+        | Yes. ActivityWatch follows a #[a(href="https://www.inkandswitch.com/local-first.html") local-first] approach. All your time tracking data is stored on your own device. We have no server that it could be sent to, and it only leaves the device if you set up sync yourself. You have full control over your data and can export, delete, or back it up at any time.
+
+      h3 Can ActivityWatch sync between my devices?
+      p
+        | Yes. Since v0.14, your computers can show each other's activity, and your Android phone's too. (The phone can't show theirs yet.) Sync is off by default. You share a folder between your devices, and ActivityWatch exchanges its data through it. With a tool like Syncthing, the data goes directly from device to device; with one like Dropbox, a copy also lies on their servers. The #[a(href="https://docs.activitywatch.net/en/latest/syncing.html") sync guide] shows how to set it up.
 
       h3 What platforms does ActivityWatch support?
       p
