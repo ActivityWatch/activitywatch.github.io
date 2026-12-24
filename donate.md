@@ -29,7 +29,7 @@ It depends on how you give:
 
 Contributors like Kerkko and Brayo have been paid for work on ActivityWatch from donations. When those weren't enough, Erik paid out of his own pocket.
 
-The lead developer (Erik) is not paid from donations — every dollar goes to the project.
+The lead developer (Erik) is not paid from donations.
 
 ## Methods
 
