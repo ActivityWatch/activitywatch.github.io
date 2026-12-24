@@ -38,9 +38,17 @@ function getDownloadInfo() {
         if (dmgs.length > 1) {
           return {
             title: `${p.name}, pick architecture, ${version}`,
-            url: "/downloads/#macos",
+            url: "/downloads/#macOS",
           };
         }
+      }
+      // Linux builds are x86_64 only. Send ARM machines (Raspberry Pi,
+      // ARM laptops) to the downloads page instead of a build that won't run.
+      if (os === "Linux" && !/x86_64|amd64/.test(window.navigator.platform)) {
+        return {
+          title: `${p.name}, check your CPU, ${version}`,
+          url: "/downloads/#Linux",
+        };
       }
       return {
         title: `${p.name}, ${p.assets[0].title}, ${version}`,

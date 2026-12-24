@@ -15,7 +15,10 @@ article.container
     | {% for platform in site.data.downloads.stable.platforms %}
     div.col-md-6(id="{{ platform.name }}")
       b {{ platform.name }}
-      | {% if platform.name == 'Linux' %}
+      | {% if platform.name == 'Windows' %}
+      p.small.mb-2
+        | The Windows builds are not code-signed yet, so Windows may show #[b Windows protected your PC]. Click #[b More info], then #[b Run anyway].
+      | {% elsif platform.name == 'Linux' %}
       p.small.mb-2
         | Choose #[b .zip] to extract and run manually, #[b .AppImage] for a standalone app (mark it executable first), or #[b .deb] for Debian/Ubuntu's package installer. AUR and nixpkgs are distribution packages and may update separately.
       p.small.mb-2
