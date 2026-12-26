@@ -141,7 +141,6 @@
         "reviewCount": "124"
     },
     "softwareVersion": "v0.14.5",
-    "datePublished": "2024-06-12",
     "dateCreated": "2016-06-10",
     "downloadUrl": "https://activitywatch.net/downloads/",
     "softwareHelp": "https://docs.activitywatch.net/en/latest/getting-started.html#installation",
@@ -544,9 +543,17 @@ function getDownloadInfo() {
         if (dmgs.length > 1) {
           return {
             title: `${p.name}, pick architecture, ${version}`,
-            url: "/downloads/#macos",
+            url: "/downloads/#macOS",
           };
         }
+      }
+      // Linux builds are x86_64 only. Send ARM machines (Raspberry Pi,
+      // ARM laptops) to the downloads page instead of a build that won't run.
+      if (os === "Linux" && !/x86_64|amd64/.test(window.navigator.platform)) {
+        return {
+          title: `${p.name}, check your CPU, ${version}`,
+          url: "/downloads/#Linux",
+        };
       }
       return {
         title: `${p.name}, ${p.assets[0].title}, ${version}`,
@@ -594,7 +601,7 @@ function adaptDownloadButton() {
         <li><b>Browser extensions:</b> Track the active tab using the extensions for <a href="https://chromewebstore.google.com/detail/activitywatch-web-watcher/nglaklhklhcoonedhgnpgddginnjdadi">Chrome</a> and <a href="https://addons.mozilla.org/en-US/firefox/addon/aw-watcher-web/">Firefox</a>.</li>
         <li><b>Editor plugins:</b> Track how you spend time writing code with <a href="https://docs.activitywatch.net/en/latest/watchers.html#editor-watchers">editor watchers</a>.</li>
         <li><b>Privacy:</b> Data is stored locally and doesn't leave your device unless you set up sync, we put <a href="https://www.inkandswitch.com/local-first.html">local and privacy first</a>.</li>
-        <li><b>Cross-platform:</b> Runs on <a href="/downloads/#windows">Windows</a>, <a href="/downloads/#macos">macOS</a>, <a href="/downloads/#linux">Linux</a>, and <a href="https://play.google.com/store/apps/details?id=net.activitywatch.android">Android</a>.</li>
+        <li><b>Cross-platform:</b> Runs on <a href="/downloads/#Windows">Windows</a>, <a href="/downloads/#macOS">macOS</a>, <a href="/downloads/#Linux">Linux</a>, and <a href="https://play.google.com/store/apps/details?id=net.activitywatch.android">Android</a>.</li>
         <li><b>Sync:</b> See your computers and your Android phone together. They exchange data through a folder that you share between them, for example with Syncthing, not through a server of ours. It takes <a href="https://docs.activitywatch.net/en/latest/syncing.html">some setup</a>.</li>
       </ul>
       <h2 class="mt-4">Why Use ActivityWatch? Time, Activity &amp; Productivity Tracking</h2>
