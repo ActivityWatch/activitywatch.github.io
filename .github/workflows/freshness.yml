@@ -1,0 +1,69 @@
+name: Site freshness
+
+# A separate workflow, so it still runs (and fails visibly) when the Build
+# workflow itself is broken. On failure it opens or updates one issue, because
+# 17 days of failed-run emails went unnoticed in Oct/Nov 2026.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# One run at a time, so a scheduled and a manual run cannot both miss the open
+# issue and each create one.
+concurrency:
+  group: site-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests pyyaml
+      - name: Test the check offline
+        run: python3 scripts/test_check_live_freshness.py
+      - name: Check the deployed site
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # GitHub runs bash with -e; without this the pipe's failure would
+          # exit before the code is recorded.
+          set +e
+          python3 scripts/check-live-freshness.py 2>&1 | tee freshness.txt
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
+      # Runs on any failure, including pip/offline-test failures before the
+      # check, so a broken alarm is never silent. Exit 1 from the check means
+      # the site is stale (either not deployed or serving an old release; the body
+      # names which); anything else means we could not tell.
+      - name: Open or update the issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECK_CODE: ${{ steps.check.outputs.code }}
+        run: |
+          if [ "$CHECK_CODE" = "1" ]; then
+            title="Site is stale: activitywatch.net is out of date"
+          else
+            title="Site freshness check could not run"
+          fi
+          details="$(cat freshness.txt 2>/dev/null || echo "(no check output; an earlier step failed)")"
+          body="$details
+
+          Run: $RUN_URL"
+          n=$(gh issue list -R "$REPO" --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$REPO" --body "$body"
+          else gh issue create -R "$REPO" --title "$title" --body "$body"; fi
