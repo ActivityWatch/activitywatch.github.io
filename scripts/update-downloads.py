@@ -103,6 +103,8 @@ def _arch_key(name: str) -> str:
 
 
 def _linux_arch(asset: dict) -> str:
+    if _arch_key(asset["name"]) == "arm64" and "tauri" in asset["name"].lower():
+        return _LINUX_ARM_TAURI
     labels = {"x86_64": " (x86_64)", "arm64": " (ARM64)"}
     return labels.get(_arch_key(asset["name"]), "")
 
