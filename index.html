@@ -247,6 +247,50 @@
             
           {
             "@type": "EntryPoint",
+            "urlTemplate": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.zip",
+            "actionApplication": {
+              "@type": "SoftwareApplication",
+              "@id": "activitywatch-v0.14.6-linux-zip",
+              "name": "ActivityWatch v0.14.6 Linux .zip",
+              "operatingSystem": "Linux"
+            }
+          },
+            
+          {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.AppImage",
+            "actionApplication": {
+              "@type": "SoftwareApplication",
+              "@id": "activitywatch-v0.14.6-linux-appimage",
+              "name": "ActivityWatch v0.14.6 Linux .AppImage",
+              "operatingSystem": "Linux"
+            }
+          },
+            
+          {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.deb",
+            "actionApplication": {
+              "@type": "SoftwareApplication",
+              "@id": "activitywatch-v0.14.6-linux-deb",
+              "name": "ActivityWatch v0.14.6 Linux .deb",
+              "operatingSystem": "Linux"
+            }
+          },
+            
+          {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.rpm",
+            "actionApplication": {
+              "@type": "SoftwareApplication",
+              "@id": "activitywatch-v0.14.6-linux-rpm",
+              "name": "ActivityWatch v0.14.6 Linux .rpm",
+              "operatingSystem": "Linux"
+            }
+          },
+            
+          {
+            "@type": "EntryPoint",
             "urlTemplate": "https://aur.archlinux.org/packages/activitywatch-bin/",
             "actionApplication": {
               "@type": "SoftwareApplication",
@@ -532,7 +576,7 @@ function getDownloadInfo() {
   let os = getOS();
   if (os !== null) {
     let version = "v0.14.6";
-    let platforms = JSON.parse(`[{"name":"Windows","assets":[{"title":"Installer","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-windows-x86_64-setup.exe","description":" (recommended)"},{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-windows-x86_64.zip"},{"title":"Chocolatey","url":"https://chocolatey.org/packages/activitywatch"}]},{"name":"Linux","assets":[{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-linux-x86_64.zip","description":" (x86_64)"},{"title":".AppImage","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-linux-x86_64.AppImage","description":" (x86_64)"},{"title":".deb","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-linux-x86_64.deb","description":" (x86_64)"},{"title":"AUR","description":", for Arch Linux and Manjaro","url":"https://aur.archlinux.org/packages/activitywatch-bin/"},{"title":"nixpkgs","description":", for NixOS","url":"https://search.nixos.org/packages?query=activitywatch&show=activitywatch"}]},{"name":"macOS","assets":[{"title":".dmg","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-arm64.dmg","description":" (recommended) (Apple Silicon)"},{"title":".dmg","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-x86_64.dmg","description":" (recommended) (Intel)"},{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-arm64.zip","description":" (Apple Silicon)"},{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-x86_64.zip","description":" (Intel)"},{"title":"Homebrew","url":"https://formulae.brew.sh/cask/activitywatch"}]},{"name":"Android","assets":[{"title":"Play Store","url":"https://play.google.com/store/apps/details?id=net.activitywatch.android"},{"title":"F-Droid","url":"https://f-droid.org/en/packages/net.activitywatch.android/"}]}]`);
+    let platforms = JSON.parse(`[{"name":"Windows","assets":[{"title":"Installer","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-windows-x86_64-setup.exe","description":" (recommended)"},{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-windows-x86_64.zip"},{"title":"Chocolatey","url":"https://chocolatey.org/packages/activitywatch"}]},{"name":"Linux","assets":[{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-linux-x86_64.zip","description":" (x86_64)"},{"title":".AppImage","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-linux-x86_64.AppImage","description":" (x86_64)"},{"title":".deb","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-linux-x86_64.deb","description":" (x86_64)"},{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.zip","description":" (ARM64, Tauri version)"},{"title":".AppImage","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.AppImage","description":" (ARM64, Tauri version)"},{"title":".deb","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.deb","description":" (ARM64, Tauri version)"},{"title":".rpm","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.rpm","description":" (ARM64, Tauri version)"},{"title":"AUR","description":", for Arch Linux and Manjaro","url":"https://aur.archlinux.org/packages/activitywatch-bin/"},{"title":"nixpkgs","description":", for NixOS","url":"https://search.nixos.org/packages?query=activitywatch&show=activitywatch"}]},{"name":"macOS","assets":[{"title":".dmg","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-arm64.dmg","description":" (recommended) (Apple Silicon)"},{"title":".dmg","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-x86_64.dmg","description":" (recommended) (Intel)"},{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-arm64.zip","description":" (Apple Silicon)"},{"title":".zip","url":"https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-x86_64.zip","description":" (Intel)"},{"title":"Homebrew","url":"https://formulae.brew.sh/cask/activitywatch"}]},{"name":"Android","assets":[{"title":"Play Store","url":"https://play.google.com/store/apps/details?id=net.activitywatch.android"},{"title":"F-Droid","url":"https://f-droid.org/en/packages/net.activitywatch.android/"}]}]`);
     let p = platforms.filter((p) => p.name === os)[0] || null;
     if (p !== null) {
       // macOS 0.14+ ships both Apple Silicon and Intel. The first listed
@@ -547,8 +591,8 @@ function getDownloadInfo() {
           };
         }
       }
-      // Linux builds are x86_64 only. Send ARM machines (Raspberry Pi,
-      // ARM laptops) to the downloads page instead of a build that won't run.
+      // The first Linux asset is the x86_64 build. ARM machines (Raspberry Pi,
+      // ARM laptops) go to the downloads page, which lists the ARM64 builds.
       if (os === "Linux" && !/x86_64|amd64/.test(window.navigator.platform)) {
         return {
           title: `${p.name}, check your CPU, ${version}`,
