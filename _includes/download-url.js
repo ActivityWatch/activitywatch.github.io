@@ -42,8 +42,8 @@ function getDownloadInfo() {
           };
         }
       }
-      // Linux builds are x86_64 only. Send ARM machines (Raspberry Pi,
-      // ARM laptops) to the downloads page instead of a build that won't run.
+      // The first Linux asset is the x86_64 build. ARM machines (Raspberry Pi,
+      // ARM laptops) go to the downloads page, which lists the ARM64 builds.
       if (os === "Linux" && !/x86_64|amd64/.test(window.navigator.platform)) {
         return {
           title: `${p.name}, check your CPU, ${version}`,
