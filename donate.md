@@ -22,12 +22,14 @@ Prefer a one-time contribution? The established donation methods below are avail
 
 ## Where does the money go?
 
-Donations routed through [Open Collective](https://opencollective.com/activitywatch) are transparently published there. They currently help cover:
-- Forum and infrastructure costs
-- Funding other open-source projects ActivityWatch depends on
-- Contributor stipends and development bounties, including work by contributors like Kerkko and Brayo; when donations have not been enough, Erik has covered the gap out of pocket
+It depends on how you give:
 
-The lead developer (Erik) is not paid from donations — every dollar goes to the project.
+- **Open Collective and GitHub Sponsors:** this money is kept for the project by Open Collective, and [every payment is public](https://opencollective.com/activitywatch#category-BUDGET). Up to December 2026 it has paid two rewards to people who reported security holes: $1,000 in 2021 and $500 in 2023. After fees, about $6,900 is left, and it is saved for the project.
+- **Liberapay, Patreon and the subscriptions:** this money goes to [Superuser Labs](https://github.com/SuperuserLabs/meta#finances), the company behind ActivityWatch. It pays for hardware, cloud services and, now and then, a contributor's hours.
+
+Contributors like Kerkko and Brayo have been paid for work on ActivityWatch from donations. When those weren't enough, Erik paid out of his own pocket.
+
+The lead developer (Erik) is not paid from donations.
 
 ## Methods
 
