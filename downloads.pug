@@ -18,6 +18,8 @@ article.container
       | {% if platform.name == 'Windows' %}
       p.small.mb-2
         | The Windows builds are not code-signed yet, so Windows may show #[b Windows protected your PC]. Click #[b More info], then #[b Run anyway].
+      p.small.mb-2
+        | Windows 11 may instead say that #[b Smart App Control] blocked it. There is no "Run anyway" then, and Windows doesn't let you allow a single app. ActivityWatch only runs there if you turn Smart App Control off. That turns it off for every app, and without recent Windows updates you can't turn it on again unless you reinstall Windows. Signed builds should solve this; #[a(href="https://github.com/ActivityWatch/activitywatch/issues/632") issue #632] shows how far we are.
       | {% elsif platform.name == 'Linux' %}
       p.small.mb-2
         | Choose #[b .zip] to extract and run manually, #[b .AppImage] for a standalone app (mark it executable first), or #[b .deb] for Debian/Ubuntu's package installer. AUR and nixpkgs are distribution packages and may update separately.
