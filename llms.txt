@@ -2,7 +2,7 @@
 
 > ActivityWatch is a free, open-source (MPL-2.0), automated time tracker for Windows, macOS, Linux and Android. It records which apps, window titles and websites you use, and when you are away from the keyboard. The data is stored on your own device.
 
-- There is no ActivityWatch account and no server of ours that your data could be sent to. It leaves the device only if you set up sync yourself.
+- There is no ActivityWatch account and no server of ours that your data could be sent to. It leaves the device only if you set up sync yourself, or if you use the optional AI Summary: with your own API key, it sends an overview of your activity (app names, website domains, categories, device names and times) to the AI provider you choose.
 - Every feature is free. Subscriptions (ActivityWatch Pro) and donations fund development and don't unlock anything.
 - Sync between computers, and from an Android phone to a computer, works through a folder that you share yourself, for example with Syncthing. It is off by default and takes some setup.
 - Browser extensions for Chrome and Firefox record the active tab. Editor plugins and other watchers add more detail.
