@@ -43,7 +43,7 @@ permalink: /subscribe/
   }
 </script>
 
-ActivityWatch is free, open source, and runs entirely on your own machine — no account, no cloud, no tracking. Your data never leaves your computer, and it never will.
+ActivityWatch is free, open source, and runs entirely on your own machine — no account, no cloud, no tracking. Your data stays on your computer unless you choose to share it, and that won't change.
 
 That independence has a cost. ActivityWatch is built by a tiny team, with no venture funding and no ads. Subscriptions from the people who rely on it are what keep it actively maintained, keep the releases coming, and keep it independent.
 
